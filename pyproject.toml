@@ -1,0 +1,24 @@
+[project]
+name = "deal-sim"
+version = "0.1.0"
+description = "Interactive sales-call simulator. Practice discovery against an LLM playing a startup-founder buyer; get a transcript scored against the Closing Evidence Atlas."
+authors = [{name = "Marion Moranetz"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic>=0.40.0",
+  "click>=8.1.0",
+  "rich>=13.0",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+deal-sim = "deal_sim.cli:cli"
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["deal_sim*"]
