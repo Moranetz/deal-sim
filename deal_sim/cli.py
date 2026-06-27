@@ -7,7 +7,9 @@ from pathlib import Path
 
 import click
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
+from rich.text import Text
 
 from . import feedback, llm, personas
 
@@ -56,7 +58,7 @@ def cmd_call(persona_id: str, max_turns: int) -> None:
     for turn_num in range(1, max_turns + 1):
         try:
             ae_line = click.prompt(f"\n[Turn {turn_num}] You", prompt_suffix="\n> ", show_default=False)
-        except (KeyboardInterrupt, EOFError):
+        except (click.Abort, KeyboardInterrupt, EOFError):
             console.print("\n[dim]Call discarded.[/dim]")
             return
 
@@ -73,11 +75,11 @@ def cmd_call(persona_id: str, max_turns: int) -> None:
         except SystemExit:
             raise
         except Exception as e:
-            console.print(f"[red]LLM error:[/red] {e}")
+            console.print(f"[red]LLM error:[/red] {escape(str(e))}")
             return
 
         transcript_lines.append(f"\n**{persona['name']}:** {buyer_reply}\n")
-        console.print(f"\n[cyan]{persona['name']}:[/cyan] {buyer_reply}")
+        console.print(f"\n[cyan]{escape(persona['name'])}:[/cyan] {escape(buyer_reply)}")
 
         history.append({"role": "user", "content": ae_line})
         history.append({"role": "assistant", "content": buyer_reply})
@@ -96,7 +98,7 @@ def cmd_call(persona_id: str, max_turns: int) -> None:
     review_path = out.with_suffix(".review.md")
     review_path.write_text(review)
     console.print(f"[green]Review saved:[/green] {review_path}\n")
-    console.print(Panel(review, title="Post-Call Review", border_style="magenta"))
+    console.print(Panel(Text(review), title="Post-Call Review", border_style="magenta"))
 
 
 if __name__ == "__main__":
