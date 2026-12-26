@@ -1,7 +1,7 @@
 [project]
 name = "deal-sim"
 version = "0.1.0"
-description = "Interactive sales-call simulator. Practice discovery against an LLM playing a startup-founder buyer; get a transcript scored against the Closing Evidence Atlas."
+description = "Interactive sales-call simulator. Practice discovery against an LLM playing a startup-founder buyer; get the transcript reviewed."
 authors = [{name = "Marion Moranetz"}]
 license = {text = "MIT"}
 readme = "README.md"

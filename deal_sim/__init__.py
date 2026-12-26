@@ -1,3 +1,3 @@
-"""deal-sim — interactive sales-call simulator scored against the Closing Evidence Atlas."""
+"""deal-sim: practise a sales call by typing."""
 
 __version__ = "0.1.0"

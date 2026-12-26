@@ -1,4 +1,4 @@
-"""Post-call feedback — score the transcript against the Closing Evidence Atlas."""
+"""Post-call feedback: name the techniques used and suggest rewrites."""
 
 from __future__ import annotations
 
@@ -11,22 +11,21 @@ from . import llm
 _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
-def _atlas_summary() -> str:
+def _technique_names() -> str:
     with (_DATA_DIR / "techniques.json").open() as f:
         raw = json.load(f)
-    lines = ["## Techniques with current posteriors:"]
-    for t in raw["techniques"]:
-        p = t["atlas_posterior"]
-        lines.append(
-            f"- {t['name']} (id={t['id']}): d={p['d_mu']} [CrI {p['ci_lower']}-{p['ci_upper']}], k={p['k_studies']}"
-        )
-    lines.append("\n## Empirical deserts (zero peer-reviewed studies):")
-    for t in raw.get("empirical_deserts", []):
-        lines.append(f"- {t['name']} (id={t['id']})")
+    lines = ["## Technique names to use in the log:"]
+    for key in ("techniques", "techniques_without_posteriors", "fragile_techniques",
+                "found_in_second_search", "empirical_deserts"):
+        for t in raw.get(key, []):
+            line = f"- {t['name']} (id={t['id']})"
+            if t.get("definition"):
+                line += f": {t['definition']}"
+            lines.append(line)
     return "\n".join(lines)
 
 
-SYSTEM = """You are reviewing a sales-call transcript for a green AE who's practicing.
+SYSTEM = """You are reviewing a sales-call transcript for someone who is practicing.
 
 Your job: give honest, specific, useful feedback. Not generic encouragement.
 
@@ -43,7 +42,7 @@ Your job: give honest, specific, useful feedback. Not generic encouragement.
 | Turn | Span | Technique attempted | Worked? |
 |------|------|--------------------|---------|
 
-Include every meaningful AE turn. For technique, use exact id from the Atlas library if present, or "no recognizable technique" if there wasn't one. Worked = yes/no based on what the buyer did next.
+Include every meaningful AE turn. For technique, use the exact id from the list if present, or "no recognizable technique" if there wasn't one. Worked = yes/no based on what the buyer did next.
 
 ## Discovery quality
 
@@ -51,9 +50,9 @@ Include every meaningful AE turn. For technique, use exact id from the Atlas lib
 - Best discovery question: "<verbatim>"
 - Worst pitchy moment: "<verbatim>"
 
-## Atlas calibration
+## Fit
 
-Were the techniques chosen aligned with their posterior strength? Did the AE rely on any empirical-desert techniques (summary close, Ben Franklin close, etc.)? Cite specifics.
+Did each technique fit what the buyer had already said? Judge only from this conversation. Do not cite studies, effect sizes or evidence rankings.
 
 ## 3 things to do better next time
 
@@ -68,14 +67,14 @@ Were the techniques chosen aligned with their posterior strength? Did the AE rel
 
 ## Score: <X/100>
 
-Be honest. Most first-attempt practice calls score 40-60. That's normal. The score isn't the point — the rewrites are.
+Be honest. The score is one opinion. The rewrites matter more.
 """
 
 
 def review(transcript: str) -> str:
-    user = f"""# Atlas technique library (reference)
+    user = f"""# Technique names (reference)
 
-{_atlas_summary()}
+{_technique_names()}
 
 # Transcript
 

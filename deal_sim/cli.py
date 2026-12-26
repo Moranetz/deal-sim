@@ -21,7 +21,7 @@ TRANSCRIPTS_DIR = Path(__file__).resolve().parent.parent / "transcripts"
 @click.group()
 @click.version_option()
 def cli() -> None:
-    """deal-sim — interactive sales-call practice, scored against the Closing Evidence Atlas."""
+    """Practise a sales call by typing."""
 
 
 @cli.command("personas")
