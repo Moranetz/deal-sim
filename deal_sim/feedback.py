@@ -53,7 +53,7 @@ Include every meaningful AE turn. For technique, use exact id from the Atlas lib
 
 ## Atlas calibration
 
-Were the techniques chosen aligned with their posterior strength? Did the AE rely on any empirical-desert techniques (assumptive close, mirroring, etc.)? Cite specifics.
+Were the techniques chosen aligned with their posterior strength? Did the AE rely on any empirical-desert techniques (summary close, Ben Franklin close, etc.)? Cite specifics.
 
 ## 3 things to do better next time
 
