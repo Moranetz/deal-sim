@@ -11,7 +11,7 @@ except ImportError:
     anthropic = None  # type: ignore
 
 
-MODEL = "claude-sonnet-4-6"  # roleplay quality is high on Sonnet 4.6, cost-friendly for long convs
+MODEL = "claude-sonnet-5-5"
 
 
 def _client() -> "anthropic.Anthropic":
@@ -30,6 +30,8 @@ def turn(system: str, history: list[dict], user_message: str, *, max_tokens: int
     resp = client.messages.create(
         model=MODEL,
         max_tokens=max_tokens,
+        # No up-front thinking, so a short reply can use the whole token limit.
+        thinking={"type": "between_tools"},
         system=system,
         messages=messages,
     )
