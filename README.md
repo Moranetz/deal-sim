@@ -1,7 +1,5 @@
 # deal-sim
 
-Some objections stay hidden because nobody asked the question that would have let them out.
-
 Sam runs engineering at a 25-person startup and has half an hour. The computing bill has gone from $4,000 to $18,000 a month in six months, and Sam will discuss that freely. What Sam won't volunteer is the fear of being locked in to one supplier. Ask about switching and it comes out. Skip it and you'll be told to send an email.
 
 You type, an AI answers as the buyer, and the call ends after 15 of your turns. Then you get your best question, your worst moment with a rewrite, and three things to change. There are three buyers, and you can write your own by copying a file. Writing one means deciding what that person would never tell you, which is good practice before a real call.
