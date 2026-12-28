@@ -76,7 +76,11 @@ def cmd_call(persona_id: str, max_turns: int) -> None:
             raise
         except Exception as e:
             console.print(f"[red]LLM error:[/red] {escape(str(e))}")
-            return
+            if not history:
+                return
+            console.print("Ending the call here. What was said so far is kept.")
+            transcript_lines.append("\n**[THE CALL WAS CUT OFF]**")
+            break
 
         transcript_lines.append(f"\n**{persona['name']}:** {buyer_reply}\n")
         console.print(f"\n[cyan]{escape(persona['name'])}:[/cyan] {escape(buyer_reply)}")
@@ -94,7 +98,11 @@ def cmd_call(persona_id: str, max_turns: int) -> None:
     out.write_text(transcript)
     console.print(f"\n[green]Transcript saved:[/green] {out}")
     console.print("\nGenerating post-call review...")
-    review = feedback.review(transcript)
+    try:
+        review = feedback.review(transcript)
+    except Exception as e:
+        console.print(f"[red]The review failed:[/red] {escape(str(e))}\nYour transcript is safe at {out}")
+        return
     review_path = out.with_suffix(".review.md")
     review_path.write_text(review)
     console.print(f"[green]Review saved:[/green] {review_path}\n")
