@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import llm
+from . import llm, quotes
 
 
 _DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -84,4 +84,4 @@ def review(transcript: str) -> str:
 
 Review the transcript using the system-prompt format.
 """
-    return llm.turn(SYSTEM, [], user, max_tokens=4096)
+    return quotes.flag(llm.turn(SYSTEM, [], user, max_tokens=4096), transcript)
